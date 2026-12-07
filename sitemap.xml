@@ -41,6 +41,10 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://loertinggames.com/de/fish-dont-return/"/>
   </url>
   <url>
+    <loc>https://loertinggames.com/tough-cookie/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loertinggames.com/tough-cookie/"/>
+  </url>
+  <url>
     <loc>https://loertinggames.com/press/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://loertinggames.com/press/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://loertinggames.com/de/press/"/>
