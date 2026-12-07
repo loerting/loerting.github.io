@@ -10,7 +10,10 @@
     .map((tag) => tag.slice(0, 2).toLowerCase())
     .find((code) => code === "de" || code === "en");
 
-  if (!german && (chosen || browser) === "de") {
+  // No German page for Tough Cookie yet; the entry returns when /de/tough-cookie/ exists.
+  const noGermanPage = ["/tough-cookie", "/tough-cookie/"];
+
+  if (!german && (chosen || browser) === "de" && !noGermanPage.includes(path)) {
     location.replace("/de" + path + rest);
     return;
   }
