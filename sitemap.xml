@@ -31,6 +31,10 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://loertinggames.com/de/what-the-buck/"/>
   </url>
   <url>
+    <loc>https://loertinggames.com/tough-cookie/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loertinggames.com/tough-cookie/"/>
+  </url>
+  <url>
     <loc>https://loertinggames.com/fish-dont-return/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://loertinggames.com/fish-dont-return/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://loertinggames.com/de/fish-dont-return/"/>
@@ -39,10 +43,6 @@
     <loc>https://loertinggames.com/de/fish-dont-return/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://loertinggames.com/fish-dont-return/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://loertinggames.com/de/fish-dont-return/"/>
-  </url>
-  <url>
-    <loc>https://loertinggames.com/tough-cookie/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loertinggames.com/tough-cookie/"/>
   </url>
   <url>
     <loc>https://loertinggames.com/press/</loc>
