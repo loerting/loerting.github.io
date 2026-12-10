@@ -34,6 +34,9 @@ WTB_TRAILER = WTB_KIT / "Trailers" / "Gameplay Trailer.mp4"
 FDR_TRAILER = Path(os.environ.get(
     "FDR_TRAILER", "/mnt/nvme/home/fish-dont-return-clips/trailers/TR01/TR01.mp4"))
 VENA_TRAILER = CACHE / "vena_trailer_source.mp4"
+TC_TRAILER = Path(os.environ.get(
+    "TC_TRAILER", "/mnt/nvme/fc-work/trailer/out/tough_cookie_trailer_v19.mp4"))
+TC_KIT = Path(os.environ.get("TC_KIT", HOME / "fortune-cookie/marketing/press_kit/press_folder"))
 
 VENA_APP = 4165740
 FDR_APP = 5270480
@@ -74,6 +77,9 @@ CLIPS = (
     Clip("wtb/clip-upgrades", WTB_TRAILER, 37.8, 5.5, CLIP_SIZE, 30, 28, 480),
     Clip("wtb/clip-smash", WTB_TRAILER, 62.0, 6.0, CLIP_SIZE, 30, 28, 875),
     Clip("wtb/clip-prestige", WTB_TRAILER, 26.8, 7.0, CLIP_SIZE, 30, 28, 680),
+    Clip("tough-cookie/clip-crack", TC_TRAILER, 24.0, 2.9, CLIP_SIZE, 30, 28, 656),
+    Clip("tough-cookie/clip-upgrades", TC_TRAILER, 17.1, 1.8, CLIP_SIZE, 30, 28, 656),
+    Clip("tough-cookie/clip-coatings", TC_TRAILER, 51.3, 4.2, CLIP_SIZE, 30, 28, 656),
 )
 
 
@@ -91,6 +97,7 @@ REELS = (
     Reel("vena/reel", VENA_TRAILER, ((0.6, 2.3), (54.0, 1.4), (65.0, 4.3)), "1920:822:0:130"),
     Reel("wtb/reel", WTB_TRAILER, ((60.0, 4.0), (28.5, 3.0), (86.0, 5.0))),
     Reel("fdr/reel", FDR_TRAILER, ((4.5, 3.5), (10.0, 3.0), (38.0, 3.0), (72.0, 3.0))),
+    Reel("tough-cookie/reel", TC_TRAILER, ((19.1, 1.9), (51.2, 3.5), (56.0, 1.85), (59.4, 1.9))),
 )
 
 
@@ -200,6 +207,8 @@ def build_trailers(force: bool) -> None:
     if fresh(OUT / "wtb" / "trailer.mp4", force):
         src = str(WTB_RELEASE_TRAILER) if WTB_RELEASE_TRAILER.exists() else str(WTB_KIT / "Trailers" / "Demo Trailer.mp4")
         encode_trailer(src, OUT / "wtb" / "trailer.mp4", 4)
+    if fresh(OUT / "tough-cookie" / "trailer.mp4", force):
+        encode_trailer(str(TC_TRAILER), OUT / "tough-cookie" / "trailer.mp4", 20)
 
 
 def encode_reel(reel: Reel, force: bool) -> None:
@@ -319,6 +328,11 @@ def build_press(force: bool) -> None:
         pdf, kit = press / name, FDR_MARKETING / "press_kit" / source
         if fresh(pdf, force) or not filecmp.cmp(kit, pdf, shallow=False):
             shutil.copy(kit, pdf)
+    # Tough Cookie's kit in English and German, from the game repo's press folder.
+    for name in ("tough_cookie_press_kit.pdf", "tough_cookie_press_kit_de.pdf"):
+        pdf, kit = press / name, TC_KIT / name
+        if fresh(pdf, force) or not filecmp.cmp(kit, pdf, shallow=False):
+            shutil.copy(kit, pdf)
 
     kit = vena_logo_kit()
     bundles = {
@@ -340,6 +354,13 @@ def build_press(force: bool) -> None:
             (FDR_MARKETING / "steam/images/library/library_hero_3840x1240.png", "art/library-hero-3840x1240.png"),
             *[(shot, f"screenshots/{shot.name}")
               for shot in sorted((FDR_MARKETING / "steam/images/screenshots").glob("*.jpg"))],
+        ],
+        "tough-cookie-press-assets.zip": [
+            *[(picture, picture.relative_to(TC_KIT).as_posix())
+              for folder in ("logo", "key_art", "capsules", "screenshots")
+              for picture in sorted((TC_KIT / folder).iterdir())],
+            (TC_KIT / "press_text_en.txt", "press_text_en.txt"),
+            (TC_KIT / "press_text_de.txt", "press_text_de.txt"),
         ],
         "what-the-buck-press-assets.zip": [
             (WTB_KIT / "Capsule Art" / "Bibliothekslogo.png", "logo/what-the-buck-logo.png"),

@@ -1,6 +1,6 @@
 # Loerting Games website
 
-Static site for Loerting Games: Vena, What the Buck?! and Fish Don't Return. Plain
+Static site for Loerting Games: Vena, What the Buck?!, Tough Cookie and Fish Don't Return. Plain
 HTML, one stylesheet, one small script. No build step: GitHub Pages serves the repo
 as it is. Design rules are in [DESIGN.md](DESIGN.md).
 
@@ -9,6 +9,7 @@ index.html              studio page with the game cards
 de/                     German pages, built by tools/build_de.py
 vena/                   Vena page and its Android privacy policy
 what-the-buck/          What the Buck?! page and its Android privacy policy
+tough-cookie/           Tough Cookie page (English only; lang.js keeps German visitors on it)
 fish-dont-return/       Fish Don't Return page
 press/                  facts and downloads for press
 legal/                  imprint and privacy
@@ -41,8 +42,9 @@ Fish Don't Return's logo, capsules, screenshots and press downloads all come fro
 marketing folder, which is ahead of its Steam page; only its hero is read from Steam.
 The home page's gameplay loops are cut from the trailers: Vena's from Steam, What the Buck?!'s
 gameplay trailer from its press kit and Fish Don't Return's first trailer (TR01). Paths can be
-overridden with `VENA_CLIPS`, `FDR_CLIPS`, `FDR_MARKETING`, `FDR_TRAILER`, `VENA_LOGOS_ZIP`
-and `WTB_KIT_ZIP`. Which clip plays where is the `CLIPS` table at the top, and which
+overridden with `VENA_CLIPS`, `FDR_CLIPS`, `FDR_MARKETING`, `FDR_TRAILER`, `VENA_LOGOS_ZIP`,
+`WTB_KIT_ZIP`, `TC_TRAILER` (Tough Cookie's Steam trailer, which also gives its reel and clips) and
+`TC_KIT` (the press folder in the Tough Cookie repo: both press kit PDFs and the press assets zip). Which clip plays where is the `CLIPS` table at the top, and which
 stretches make up each loop is the `REELS` table under it.
 
 ## Going live on GitHub Pages

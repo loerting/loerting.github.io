@@ -57,6 +57,11 @@
   --tint: #08100b;
 }
 
+.theme-tc {
+  --accent: #d69616;
+  --tint: #120b07;
+}
+
 body.theme-vena {
   --bg: #130b0f;
   --raise: #1d1318;
@@ -76,6 +81,13 @@ body.theme-wtb {
   --raise: #0f1a13;
   --line: #1d2e22;
   --muted: #a3b8a7;
+}
+
+body.theme-tc {
+  --bg: #120b07;
+  --raise: #1c130c;
+  --line: #332417;
+  --muted: #b6a28f;
 }
 
 *,
