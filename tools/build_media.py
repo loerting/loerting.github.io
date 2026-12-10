@@ -36,6 +36,7 @@ FDR_TRAILER = Path(os.environ.get(
 VENA_TRAILER = CACHE / "vena_trailer_source.mp4"
 TC_TRAILER = Path(os.environ.get(
     "TC_TRAILER", "/mnt/nvme/fc-work/trailer/out/tough_cookie_trailer_v19.mp4"))
+TC_KIT = Path(os.environ.get("TC_KIT", HOME / "fortune-cookie/marketing/press_kit/press_folder"))
 
 VENA_APP = 4165740
 FDR_APP = 5270480
@@ -327,6 +328,11 @@ def build_press(force: bool) -> None:
         pdf, kit = press / name, FDR_MARKETING / "press_kit" / source
         if fresh(pdf, force) or not filecmp.cmp(kit, pdf, shallow=False):
             shutil.copy(kit, pdf)
+    # Tough Cookie's kit in English and German, from the game repo's press folder.
+    for name in ("tough_cookie_press_kit.pdf", "tough_cookie_press_kit_de.pdf"):
+        pdf, kit = press / name, TC_KIT / name
+        if fresh(pdf, force) or not filecmp.cmp(kit, pdf, shallow=False):
+            shutil.copy(kit, pdf)
 
     kit = vena_logo_kit()
     bundles = {
@@ -348,6 +354,13 @@ def build_press(force: bool) -> None:
             (FDR_MARKETING / "steam/images/library/library_hero_3840x1240.png", "art/library-hero-3840x1240.png"),
             *[(shot, f"screenshots/{shot.name}")
               for shot in sorted((FDR_MARKETING / "steam/images/screenshots").glob("*.jpg"))],
+        ],
+        "tough-cookie-press-assets.zip": [
+            *[(picture, picture.relative_to(TC_KIT).as_posix())
+              for folder in ("logo", "key_art", "capsules", "screenshots")
+              for picture in sorted((TC_KIT / folder).iterdir())],
+            (TC_KIT / "press_text_en.txt", "press_text_en.txt"),
+            (TC_KIT / "press_text_de.txt", "press_text_de.txt"),
         ],
         "what-the-buck-press-assets.zip": [
             (WTB_KIT / "Capsule Art" / "Bibliothekslogo.png", "logo/what-the-buck-logo.png"),

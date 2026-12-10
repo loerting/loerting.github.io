@@ -314,6 +314,8 @@ PAIRS = [
     ("A first-person incremental game about cracking fortune cookies. Your late mother left you her Chinese takeaway and hid the key to her safe with the secret spring roll recipe in one of her cookies.",
      "Ein First-Person-Incremental-Spiel übers Glückskeksknacken. Deine verstorbene Mutter vererbte dir ihren China-Imbiss und versteckte in einem ihrer Kekse den Schlüssel zum Tresor mit dem geheimen Frühlingsrollenrezept."),
     ("<span>PDF, 7.5 MB</span>", "<span>PDF, 7,5 MB</span>"),
+    ('tough_cookie_press_kit.pdf"', 'tough_cookie_press_kit_de.pdf"'),
+    ("<span>ZIP, 21.8 MB</span>", "<span>ZIP, 21,8 MB</span>"),
     # Bis /de/tough-cookie/ existiert, zeigt der Link auf die englische Seite (siehe lang.js).
     ('href="../tough-cookie/"', 'href="../../tough-cookie/"'),
     (">Based in<", ">Sitz<"),
