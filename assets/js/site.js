@@ -178,8 +178,10 @@ function setUpShowcase() {
 
   pause.hidden = !mayAutoplay();
   setStopped(!mayAutoplay());
-  showcase.classList.add("is-ready");
+  showcase.classList.add("is-ready", "is-settling");
   show(0);
+  showcase.offsetWidth; // lays the slides out stacked before the fades come back on
+  showcase.classList.remove("is-settling");
 }
 
 function setUpHeader() {

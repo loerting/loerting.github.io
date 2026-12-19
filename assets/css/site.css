@@ -480,6 +480,18 @@ main {
     transition: opacity 0.9s var(--ease), visibility 0s;
   }
 
+  /* While the script stacks the slides, the hidden ones go at once instead of fading out over the first. */
+  .showcase.is-settling,
+  .showcase.is-settling * {
+    transition: none !important;
+  }
+
+  /* Only the shown slide's logo moves between pages. A page transition draws every named
+     logo at full strength, so the hidden slides' logos would all show on top of it. */
+  .showcase.is-ready .slide:not(.is-active) .slide__logo img {
+    view-transition-name: none !important;
+  }
+
   .showcase.is-ready .slide__content {
     padding-bottom: calc(clamp(24px, 4vh, 44px) + 132px);
   }
